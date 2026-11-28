@@ -12,9 +12,9 @@ export const siteConfig = {
   locale: "en-NG",
   currency: "NGN",
   siteUrl: TODO_CLIENT, // TODO(client): production domain e.g. https://akweloracouture.com
-  whatsapp: TODO_CLIENT, // TODO(client): WhatsApp number in international format without +, e.g. 2348012345678
-  phoneDisplay: TODO_CLIENT, // TODO(client): e.g. +234 801 234 5678
-  phoneTel: TODO_CLIENT, // TODO(client): e.g. +2348012345678
+  whatsapp: "2349033069636",
+  phoneDisplay: "+234 903 306 9636",
+  phoneTel: "+2349033069636",
   email: TODO_CLIENT, // TODO(client): studio contact email
   address: TODO_CLIENT, // TODO(client): Lagos atelier street address
   openingHours: TODO_CLIENT, // TODO(client): atelier appointment hours

@@ -75,12 +75,15 @@ function buildMessage({ intent, design, extra }: BuildWhatsAppUrlInput): string 
   return lines.join("\n");
 }
 
+let warnedMissingWhatsapp = false;
+
 export function buildWhatsAppUrl(input: BuildWhatsAppUrlInput): string {
   const message = buildMessage(input);
   const encoded = encodeURIComponent(message);
 
   if (isClientPlaceholder(siteConfig.whatsapp)) {
-    if (process.env.NODE_ENV === "development") {
+    if (process.env.NODE_ENV === "development" && !warnedMissingWhatsapp) {
+      warnedMissingWhatsapp = true;
       console.warn(
         "[Akwelora Couture] WhatsApp number is TODO(client) in src/config/site.ts. Using generic wa.me/?text= link.",
       );
