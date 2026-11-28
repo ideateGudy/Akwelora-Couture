@@ -41,12 +41,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_NG",
+    url: "/",
     siteName: "Akwelora Couture",
     images: [
       {
         url: "/images/og/og-default.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Akwelora Couture — Ivory hand-embroidered agbada in our Lagos atelier",
       },
     ],

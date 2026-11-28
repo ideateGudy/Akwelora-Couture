@@ -11,7 +11,7 @@ export const siteConfig = {
     "Luxury bespoke fashion house in Lagos, Nigeria, crafting bespoke traditional African and contemporary Western outfits for men and women.",
   locale: "en-NG",
   currency: "NGN",
-  siteUrl: TODO_CLIENT, // TODO(client): production domain e.g. https://akweloracouture.com
+  siteUrl: "https://akwelora-couture.vercel.app",
   whatsapp: "2349033069636",
   phoneDisplay: "+234 903 306 9636",
   phoneTel: "+2349033069636",
