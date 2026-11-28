@@ -2,7 +2,8 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { MessageCircle } from "lucide-react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { attachScrollVideo } from "@/lib/scrollVideo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -38,162 +39,28 @@ export function ScrollVideoSection() {
       const video = videoRef.current;
       if (!container || !video) return;
 
-      ScrollTrigger.config({ ignoreMobileResize: true });
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          isMobile: "(max-width: 767px)",
-          isDesktop: "(min-width: 768px)",
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-        },
-        (context) => {
-          const { isMobile, reduceMotion } = context.conditions ?? {};
-          if (reduceMotion) return;
-
-          let activeTl: gsap.core.Timeline | undefined;
-          let rafId = 0;
-          let cancelled = false;
-          let lastRenderedTime = -1;
-          let targetTime = 0;
-          let objectUrl: string | null = null;
-          const abortController = new AbortController();
-
-          const desiredSrc = isMobile
-            ? "/videos/section-mobile.mp4"
-            : "/videos/section.mp4";
-
-          const flushSeek = () => {
-            rafId = 0;
-            if (cancelled || !video.duration || video.seeking) return;
-            const maxTime = Math.max(0, video.duration - 0.05);
-            const clamped = Math.min(Math.max(targetTime, 0), maxTime);
-            if (Math.abs(clamped - lastRenderedTime) >= 0.004) {
-              video.currentTime = clamped;
-              lastRenderedTime = clamped;
-            }
-          };
-
-          const scheduleSeek = () => {
-            if (!rafId && !cancelled) {
-              rafId = window.requestAnimationFrame(flushSeek);
-            }
-          };
-
-          const onSeeked = () => {
-            if (cancelled || !video.duration) return;
-            const maxTime = Math.max(0, video.duration - 0.05);
-            const clamped = Math.min(Math.max(targetTime, 0), maxTime);
-            if (Math.abs(clamped - lastRenderedTime) >= 0.004) {
-              scheduleSeek();
-            }
-          };
-
-          video.addEventListener("seeked", onSeeked);
-
-          const setupScrollTimeline = () => {
-            if (cancelled || !video.duration) return;
-            video.pause();
-
-            const maxTime = Math.max(0, video.duration - 0.05);
-            const state = { time: 0 };
-
-            if (ctaRef.current) {
-              gsap.set(ctaRef.current, { opacity: 0, y: 18 });
-            }
-
-            activeTl = gsap.timeline({
-              scrollTrigger: {
-                trigger: container,
-                start: "top top",
-                end: "+=140%",
-                pin: true,
-                scrub: 0.4,
-                anticipatePin: 1,
-                refreshPriority: 0,
-                invalidateOnRefresh: true,
+      return attachScrollVideo({
+        container,
+        video,
+        desktopSrc: "/videos/section.mp4",
+        mobileSrc: "/videos/section-mobile.mp4",
+        refreshPriority: 0,
+        onSetupTimeline: (tl) => {
+          if (ctaRef.current) {
+            gsap.set(ctaRef.current, { opacity: 0, y: 18 });
+            tl.to(
+              ctaRef.current,
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.3,
+                ease: "power2.out",
               },
-            });
-
-            activeTl.to(state, {
-              time: maxTime,
-              ease: "none",
-              onUpdate: () => {
-                targetTime = state.time;
-                scheduleSeek();
-              },
-            });
-
-            if (ctaRef.current) {
-              activeTl.to(
-                ctaRef.current,
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.3,
-                  ease: "power2.out",
-                },
-                0.65,
-              );
-            }
-
-            ScrollTrigger.refresh();
-          };
-
-          const onLoadedMetadata = () => {
-            setupScrollTimeline();
-          };
-
-          const loadBufferedVideo = async () => {
-            try {
-              const res = await fetch(desiredSrc, {
-                signal: abortController.signal,
-              });
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              const blob = await res.blob();
-              if (cancelled) return;
-              objectUrl = URL.createObjectURL(blob);
-              video.setAttribute("src", objectUrl);
-              video.load();
-            } catch (err) {
-              if (cancelled || (err instanceof DOMException && err.name === "AbortError")) {
-                return;
-              }
-              if (video.getAttribute("src") !== desiredSrc) {
-                video.setAttribute("src", desiredSrc);
-                video.load();
-              }
-            }
-          };
-
-          video.addEventListener("loadedmetadata", onLoadedMetadata, {
-            once: true,
-          });
-          void loadBufferedVideo();
-
-          return () => {
-            cancelled = true;
-            abortController.abort();
-            video.removeEventListener("loadedmetadata", onLoadedMetadata);
-            video.removeEventListener("seeked", onSeeked);
-            if (rafId) {
-              window.cancelAnimationFrame(rafId);
-            }
-            activeTl?.scrollTrigger?.kill();
-            activeTl?.kill();
-            activeTl = undefined;
-            if (objectUrl) {
-              URL.revokeObjectURL(objectUrl);
-              objectUrl = null;
-            }
-          };
+              0.65,
+            );
+          }
         },
-      );
-
-      return () => {
-        mm.revert();
-      };
+      });
     },
     { scope: containerRef, dependencies: [useFallbackPoster] },
   );
@@ -229,7 +96,7 @@ export function ScrollVideoSection() {
           poster="/images/section-poster.jpg"
           onError={() => setVideoError(true)}
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform [transform:translateZ(0)]"
         />
       )}
 

@@ -3,7 +3,8 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowDown, MessageCircle } from "lucide-react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useGSAP } from "@/lib/gsap";
+import { attachScrollVideo } from "@/lib/scrollVideo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -39,125 +40,28 @@ export function HeroSection() {
       const video = videoRef.current;
       if (!container || !video) return;
 
-      ScrollTrigger.config({ ignoreMobileResize: true });
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          isMobile: "(max-width: 767px)",
-          isDesktop: "(min-width: 768px)",
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-        },
-        (context) => {
-          const { isMobile, reduceMotion } = context.conditions ?? {};
-
-          if (reduceMotion) {
-            return;
-          }
-
-          let activeTl: gsap.core.Timeline | undefined;
-          let rafId = 0;
-          let cancelled = false;
-          let lastRenderedTime = -1;
-          let targetTime = 0;
-
-          const desiredSrc = isMobile
-            ? "/videos/hero-mobile.mp4"
-            : "/videos/hero.mp4";
-
-          if (video.getAttribute("src") !== desiredSrc) {
-            video.setAttribute("src", desiredSrc);
-            video.load();
-          }
-
-          const renderFrame = () => {
-            rafId = 0;
-            if (cancelled || !video.duration) return;
-            const maxTime = Math.max(0, video.duration - 0.05);
-            const clamped = Math.min(Math.max(targetTime, 0), maxTime);
-            if (Math.abs(clamped - lastRenderedTime) >= 1 / 30) {
-              video.currentTime = clamped;
-              lastRenderedTime = clamped;
-            }
-          };
-
-          const setupScrollTimeline = () => {
-            if (cancelled || !video.duration) return;
-
-            window.scrollTo({ top: 0, behavior: "instant" });
-
-            const maxTime = Math.max(0, video.duration - 0.05);
-            const state = { time: 0 };
-
-            activeTl = gsap.timeline({
-              scrollTrigger: {
-                trigger: container,
-                start: "top top",
-                end: "+=140%",
-                pin: true,
-                scrub: true,
-                anticipatePin: 1,
-                refreshPriority: 1,
-                invalidateOnRefresh: true,
+      return attachScrollVideo({
+        container,
+        video,
+        desktopSrc: "/videos/hero.mp4",
+        mobileSrc: "/videos/hero-mobile.mp4",
+        refreshPriority: 1,
+        scrollToTopOnSetup: true,
+        onSetupTimeline: (tl) => {
+          if (copyRef.current) {
+            tl.to(
+              copyRef.current,
+              {
+                opacity: 0.15,
+                y: -16,
+                duration: 0.35,
+                ease: "power2.out",
               },
-            });
-
-            activeTl.to(state, {
-              time: maxTime,
-              ease: "none",
-              onUpdate: () => {
-                targetTime = state.time;
-                if (!rafId) {
-                  rafId = window.requestAnimationFrame(renderFrame);
-                }
-              },
-            });
-
-            if (copyRef.current) {
-              activeTl.to(
-                copyRef.current,
-                {
-                  opacity: 0.15,
-                  y: -16,
-                  duration: 0.35,
-                  ease: "power2.out",
-                },
-                0.75,
-              );
-            }
-
-            ScrollTrigger.refresh();
-          };
-
-          const onLoadedMetadata = () => {
-            setupScrollTimeline();
-          };
-
-          if (video.readyState >= 1 && video.duration) {
-            setupScrollTimeline();
-          } else {
-            video.addEventListener("loadedmetadata", onLoadedMetadata, {
-              once: true,
-            });
+              0.75,
+            );
           }
-
-          return () => {
-            cancelled = true;
-            video.removeEventListener("loadedmetadata", onLoadedMetadata);
-            if (rafId) {
-              window.cancelAnimationFrame(rafId);
-            }
-            activeTl?.scrollTrigger?.kill();
-            activeTl?.kill();
-            activeTl = undefined;
-          };
         },
-      );
-
-      return () => {
-        mm.revert();
-      };
+      });
     },
     { scope: containerRef, dependencies: [useFallbackPoster] },
   );
@@ -184,7 +88,7 @@ export function HeroSection() {
         <img
           src="/images/hero-poster-end.jpg"
           alt="Embroidered ivory agbada crafted by Akwelora Couture"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform [transform:translateZ(0)]"
         />
       ) : (
         <video
@@ -195,7 +99,7 @@ export function HeroSection() {
           poster="/images/hero-poster.jpg"
           onError={() => setVideoError(true)}
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform [transform:translateZ(0)]"
         />
       )}
 
