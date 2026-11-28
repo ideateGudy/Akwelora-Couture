@@ -1,0 +1,275 @@
+{
+  "note": "Generated from the five uploaded zips. Paths are relative to the project root.",
+  "aspect": {
+    "portrait": "864x1152 (3:4); aso-ebi-wedding-guest-gown/styling is 896x1200 (also 3:4)",
+    "square": "1024x1024 (1:1)",
+    "landscape": "1344x756 (16:9)",
+    "og": "1200x630"
+  },
+  "designs": {
+    "aso-ebi-wedding-guest-gown": {
+      "front": [
+        "public/images/collections/aso-ebi-wedding-guest-gown/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/aso-ebi-wedding-guest-gown/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/aso-ebi-wedding-guest-gown/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/aso-ebi-wedding-guest-gown/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/aso-ebi-wedding-guest-gown/styling-1.webp"
+      ]
+    },
+    "aso-oke-iro-and-buba": {
+      "front": [
+        "public/images/collections/aso-oke-iro-and-buba/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/aso-oke-iro-and-buba/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/aso-oke-iro-and-buba/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/aso-oke-iro-and-buba/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/aso-oke-iro-and-buba/styling-1.webp"
+      ]
+    },
+    "beaded-aso-oke-bridal-set": {
+      "front": [
+        "public/images/collections/beaded-aso-oke-bridal-set/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/beaded-aso-oke-bridal-set/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/beaded-aso-oke-bridal-set/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/beaded-aso-oke-bridal-set/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/beaded-aso-oke-bridal-set/styling-1.webp"
+      ]
+    },
+    "champagne-silk-column-dress": {
+      "front": [
+        "public/images/collections/champagne-silk-column-dress/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/champagne-silk-column-dress/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/champagne-silk-column-dress/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/champagne-silk-column-dress/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/champagne-silk-column-dress/styling-1.webp"
+      ]
+    },
+    "classic-senator-set": {
+      "front": [
+        "public/images/collections/classic-senator-set/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/classic-senator-set/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/classic-senator-set/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/classic-senator-set/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/classic-senator-set/styling-1.webp"
+      ]
+    },
+    "gold-lace-evening-gown": {
+      "front": [
+        "public/images/collections/gold-lace-evening-gown/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/gold-lace-evening-gown/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/gold-lace-evening-gown/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/gold-lace-evening-gown/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/gold-lace-evening-gown/styling-1.webp"
+      ]
+    },
+    "heritage-embroidered-kaftan": {
+      "front": [
+        "public/images/collections/heritage-embroidered-kaftan/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/heritage-embroidered-kaftan/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/heritage-embroidered-kaftan/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/heritage-embroidered-kaftan/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/heritage-embroidered-kaftan/styling-1.webp"
+      ]
+    },
+    "heritage-lace-bridal-gown": {
+      "front": [
+        "public/images/collections/heritage-lace-bridal-gown/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/heritage-lace-bridal-gown/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/heritage-lace-bridal-gown/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/heritage-lace-bridal-gown/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/heritage-lace-bridal-gown/styling-1.webp"
+      ]
+    },
+    "ivory-dinner-jacket-suit": {
+      "front": [
+        "public/images/collections/ivory-dinner-jacket-suit/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/ivory-dinner-jacket-suit/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/ivory-dinner-jacket-suit/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/ivory-dinner-jacket-suit/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/ivory-dinner-jacket-suit/styling-1.webp"
+      ]
+    },
+    "midnight-three-piece-suit": {
+      "front": [
+        "public/images/collections/midnight-three-piece-suit/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/midnight-three-piece-suit/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/midnight-three-piece-suit/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/midnight-three-piece-suit/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/midnight-three-piece-suit/styling-1.webp"
+      ]
+    },
+    "obsidian-brocade-agbada": {
+      "front": [
+        "public/images/collections/obsidian-brocade-agbada/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/obsidian-brocade-agbada/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/obsidian-brocade-agbada/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/obsidian-brocade-agbada/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/obsidian-brocade-agbada/styling-1.webp"
+      ]
+    },
+    "oxblood-velvet-agbada": {
+      "front": [
+        "public/images/collections/oxblood-velvet-agbada/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/oxblood-velvet-agbada/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/oxblood-velvet-agbada/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/oxblood-velvet-agbada/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/oxblood-velvet-agbada/styling-1.webp"
+      ]
+    },
+    "oxblood-velvet-gown": {
+      "front": [
+        "public/images/collections/oxblood-velvet-gown/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/oxblood-velvet-gown/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/oxblood-velvet-gown/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/oxblood-velvet-gown/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/oxblood-velvet-gown/styling-1.webp"
+      ]
+    },
+    "royal-ivory-agbada": {
+      "front": [
+        "public/images/collections/royal-ivory-agbada/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/royal-ivory-agbada/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/royal-ivory-agbada/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/royal-ivory-agbada/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/royal-ivory-agbada/styling-1.webp"
+      ]
+    },
+    "tuxedo-kaftan-fusion": {
+      "front": [
+        "public/images/collections/tuxedo-kaftan-fusion/front-1.webp"
+      ],
+      "back": [
+        "public/images/collections/tuxedo-kaftan-fusion/back-1.webp"
+      ],
+      "fabric": [
+        "public/images/collections/tuxedo-kaftan-fusion/fabric-1.webp"
+      ],
+      "embroidery": [
+        "public/images/collections/tuxedo-kaftan-fusion/embroidery-1.webp"
+      ],
+      "styling": [
+        "public/images/collections/tuxedo-kaftan-fusion/styling-1.webp"
+      ]
+    }
+  },
+  "missing": [],
+  "approximate": [
+    "royal-ivory-agbada/fabric: neckline close-up on the weave, not a pure weave macro",
+    "obsidian-brocade-agbada/fabric: neckline close-up on the brocade, not a pure weave macro",
+    "midnight-three-piece-suit/fabric: lapel and waistcoat detail, not a pure weave macro",
+    "classic-senator-set/fabric: collar and shoulder detail of the tunic",
+    "oxblood-velvet-agbada/fabric: velvet close-up whose embroidery is tone-on-tone red, not the antique gold of the full garment"
+  ],
+  "unpublished_until_images_exist": []
+}
