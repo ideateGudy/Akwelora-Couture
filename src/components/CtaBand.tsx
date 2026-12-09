@@ -1,5 +1,10 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
+import { useGSAP } from "@/lib/gsap";
+import { revealOnScroll } from "@/lib/reveal";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 interface CtaBandProps {
@@ -13,10 +18,21 @@ export function CtaBand({
   heading = "Begin your commission.",
   description = "Share your occasion, timeline, and silhouette preferences on WhatsApp—or schedule a private fitting at our Lagos studio.",
 }: CtaBandProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const consultationHref = buildWhatsAppUrl({ intent: "consultation" });
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return;
+      const targets = sectionRef.current.querySelectorAll("[data-reveal]");
+      return revealOnScroll(targets);
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
+      ref={sectionRef}
       data-band="dark"
       aria-label="Commission call to action"
       className="w-full border-t border-band-border bg-band-bg text-band-ink"
@@ -24,18 +40,27 @@ export function CtaBand({
       <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,4rem)] py-[clamp(4.5rem,9vw,7.5rem)]">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-band-gold-ink">
+            <p
+              data-reveal
+              className="text-xs font-semibold uppercase tracking-[0.22em] text-band-gold-ink"
+            >
               {eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-2xl font-normal leading-[1.08] tracking-[-0.01em] text-band-ink">
+            <h2
+              data-reveal
+              className="mt-3 font-display text-2xl font-normal leading-[1.08] tracking-[-0.01em] text-band-ink"
+            >
               {heading}
             </h2>
-            <p className="mt-4 max-w-[54ch] text-base text-band-ink-muted">
+            <p
+              data-reveal
+              className="mt-4 max-w-[54ch] text-base text-band-ink-muted"
+            >
               {description}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div data-reveal className="flex flex-wrap items-center gap-4">
             <a
               href={consultationHref}
               target="_blank"

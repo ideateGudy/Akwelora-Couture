@@ -3,7 +3,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowDown, MessageCircle } from "lucide-react";
-import { useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { attachScrollVideo } from "@/lib/scrollVideo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -32,6 +32,24 @@ export function HeroSection() {
     getReducedMotionServerSnapshot,
   );
   const useFallbackPoster = prefersReducedMotion || videoError;
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion) return;
+      const items = copyRef.current?.querySelectorAll("[data-hero-animate]");
+      if (!items || items.length === 0) return;
+
+      gsap.from(items, {
+        opacity: 0,
+        y: 20,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: "power2.out",
+        clearProps: "transform",
+      });
+    },
+    { scope: containerRef, dependencies: [prefersReducedMotion] },
+  );
 
   useGSAP(
     () => {
@@ -112,18 +130,30 @@ export function HeroSection() {
       {/* Editorial overlay copy (lower third, keeping centre garment unobstructed) */}
       <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-[clamp(1.25rem,4vw,4rem)] pb-[clamp(2rem,5vw,4rem)] pt-24">
         <div ref={copyRef} className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-band-gold-ink">
+          <p
+            data-hero-animate
+            className="text-xs font-semibold uppercase tracking-[0.22em] text-band-gold-ink"
+          >
             Lagos Atelier &middot; Bespoke Couture
           </p>
-          <h1 className="mt-3 font-display text-[clamp(2.4rem,4.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.01em] text-band-ink">
+          <h1
+            data-hero-animate
+            className="mt-3 font-display text-[clamp(2.4rem,4.5vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.01em] text-band-ink"
+          >
             African Heritage. Global Elegance.
           </h1>
-          <p className="mt-4 max-w-[48ch] text-base text-band-ink-muted">
+          <p
+            data-hero-animate
+            className="mt-4 max-w-[48ch] text-base text-band-ink-muted"
+          >
             Hand-woven aso-oke, French lace, and architectural tailoring crafted
             to your exact posture.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div
+            data-hero-animate
+            className="mt-7 flex flex-wrap items-center gap-4"
+          >
             <a
               href={whatsappHref}
               target="_blank"

@@ -5,6 +5,7 @@ import { Pause, Play, Star, X } from "lucide-react";
 import { useUiOverlay } from "@/components/UiOverlayContext";
 import { isClientPlaceholder, siteConfig } from "@/config/site";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { revealOnScroll } from "@/lib/reveal";
 import type { Review } from "@/types";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -51,6 +52,15 @@ export function HomeReviewsSection({ reviews }: { reviews: Review[] }) {
 
   const row1 = reviews.filter((_, i) => i % 2 === 0);
   const row2 = reviews.filter((_, i) => i % 2 === 1);
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return;
+      const targets = sectionRef.current.querySelectorAll("[data-reveal]");
+      return revealOnScroll(targets);
+    },
+    { scope: sectionRef },
+  );
 
   useGSAP(
     () => {
@@ -185,11 +195,15 @@ export function HomeReviewsSection({ reviews }: { reviews: Review[] }) {
       <div className="mx-auto max-w-[1440px] px-[clamp(1.25rem,4vw,4rem)] pt-[clamp(5rem,10vw,8rem)] pb-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-ink">
+            <p
+              data-reveal
+              className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-ink"
+            >
               Client Notes
             </p>
             <h2
               id="reviews-heading"
+              data-reveal
               className="mt-3 font-display text-2xl font-normal leading-[1.1] tracking-[-0.01em] text-ink"
             >
               Worn With Quiet Confidence
