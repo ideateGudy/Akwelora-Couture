@@ -42,12 +42,12 @@ export function attachScrollVideo({
       const { isMobile, reduceMotion } = context.conditions ?? {};
       if (reduceMotion) return;
 
-      let activeTl: gsap.core.Timeline | undefined;
       let rafId = 0;
       let cancelled = false;
       let warmedUp = false;
       let lastRenderedTime = -1;
       let targetTime = 0;
+      let currentProgress = 0;
       let objectUrl: string | null = null;
       const abortController = new AbortController();
 
@@ -110,47 +110,45 @@ export function attachScrollVideo({
         });
       }
 
-      const setupScrollTimeline = () => {
-        if (cancelled || !video.duration) return;
+      const state = { progress: 0 };
+      const activeTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container,
+          start: "top top",
+          end: "+=140%",
+          pin: true,
+          scrub: isMobile ? 0.35 : 0.45,
+          anticipatePin: 1,
+          refreshPriority,
+          invalidateOnRefresh: true,
+        },
+      });
 
-        if (scrollToTopOnSetup) {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }
+      activeTl.to(state, {
+        progress: 1,
+        ease: "none",
+        onUpdate: () => {
+          currentProgress = state.progress;
+          if (video.duration) {
+            const maxTime = Math.max(0, video.duration - 0.05);
+            targetTime = currentProgress * maxTime;
+            scheduleSeek();
+          }
+        },
+      });
+
+      onSetupTimeline?.(activeTl);
+      ScrollTrigger.refresh();
+
+      const onLoadedMetadata = () => {
+        if (cancelled || !video.duration) return;
 
         video.pause();
         warmUpDecoder();
 
         const maxTime = Math.max(0, video.duration - 0.05);
-        const state = { time: 0 };
-
-        activeTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: container,
-            start: "top top",
-            end: "+=140%",
-            pin: true,
-            scrub: isMobile ? 0.35 : 0.45,
-            anticipatePin: 1,
-            refreshPriority,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        activeTl.to(state, {
-          time: maxTime,
-          ease: "none",
-          onUpdate: () => {
-            targetTime = state.time;
-            scheduleSeek();
-          },
-        });
-
-        onSetupTimeline?.(activeTl);
-        ScrollTrigger.refresh();
-      };
-
-      const onLoadedMetadata = () => {
-        setupScrollTimeline();
+        targetTime = currentProgress * maxTime;
+        scheduleSeek();
       };
 
       const loadBufferedVideo = async () => {
@@ -192,9 +190,8 @@ export function attachScrollVideo({
         if (rafId) {
           window.cancelAnimationFrame(rafId);
         }
-        activeTl?.scrollTrigger?.kill();
-        activeTl?.kill();
-        activeTl = undefined;
+        activeTl.scrollTrigger?.kill();
+        activeTl.kill();
         if (objectUrl) {
           URL.revokeObjectURL(objectUrl);
           objectUrl = null;
